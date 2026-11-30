@@ -1,24 +1,25 @@
 <%- include('partials/header') %>
 
+    <!-- encabezado principal y botón para meter gente a la cancha -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h2 class="fw-bold mb-0">Pizarra Táctica y Alineación</h2>
-            <p class="text-muted mb-0">Arma tu 11 titular, revisa el banquillo y gestiona quién entra a la cancha</p>
+            <p class="text-muted mb-0">Arma tu once inicial, revisa quién está en la banca y mueve piezas</p>
         </div>
         <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAgregarCancha">
-            + Asignar Jugador a Cancha
+            + Meter Jugador
         </button>
     </div>
 
-    <!-- Tarjetas rápidas con info del DT y formación -->
+    <!-- datos rápidos del DT y el esquema que traemos -->
     <div class="row g-3 mb-4">
         <div class="col-md-6">
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
-                    <h6 class="text-muted text-uppercase mb-1">Director Técnico al Mando</h6>
+                    <h6 class="text-muted text-uppercase mb-1">Quién manda en el banquillo</h6>
                     <h5 class="fw-bold mb-0">
                         <%= cuerpoTecnico.length> 0 ? cuerpoTecnico[0].nombre + ' (' + cuerpoTecnico[0].cargo + ')' :
-                            'Sin DT asignado' %>
+                            'Todavía no hay DT puesto' %>
                     </h5>
                 </div>
             </div>
@@ -26,7 +27,7 @@
         <div class="col-md-6">
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
-                    <h6 class="text-muted text-uppercase mb-1">Esquema Táctico Activo</h6>
+                    <h6 class="text-muted text-uppercase mb-1">Esquema actual</h6>
                     <h5 class="fw-bold text-success mb-0">
                         <%= titularesCancha.length> 0 ? titularesCancha[0].esquema : (formaciones[0] ?
                             formaciones[0].esquema : '4-3-3') %>
@@ -36,14 +37,14 @@
         </div>
     </div>
 
-    <!-- Simulación visual de la cancha estilo FIFA -->
+    <!-- bloque de la cancha donde salen los titulares -->
     <div class="card border-0 shadow-sm mb-4" style="background: linear-gradient(180deg, #1e7e34 0%, #28a745 100%);">
-        <div class="card-body text-white">
-            <h5 class="fw-bold border-bottom pb-2 mb-3">🟢 Titulares en Cancha (<%= titularesCancha.length %> / 11)</h5>
+        <div class="card-body text-white pb-4">
+            <h5 class="fw-bold border-bottom pb-2 mb-3">En la cancha (<%= titularesCancha.length %> / 11)</h5>
 
             <% if (titularesCancha.length===0) { %>
-                <p class="text-center py-4 mb-0">Todavía no hay jugadores parados en la cancha. Dale al botón verde para
-                    armar tu cuadro.</p>
+                <p class="text-center py-4 mb-0">Aún no hay nadie en la cancha. Dale a "+ Meter Jugador" para ir armando
+                    el cuadro.</p>
                 <% } else { %>
                     <div class="row g-3">
                         <% titularesCancha.forEach(item=> { %>
@@ -61,12 +62,12 @@
                                         <small class="text-secondary d-block mb-3">Esquema: <%= item.esquema %></small>
 
                                         <div class="d-flex justify-content-center gap-2">
-                                            <!-- Botón para abrir modal de edición -->
+                                            <!-- abre modal para cambiar puesto, jugador o esquema -->
                                             <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal"
                                                 data-bs-target="#modalEditar<%= item.id %>">
                                                 Cambiar
                                             </button>
-                                            <!-- Formulario para sacar de la cancha -->
+                                            <!-- manda al jugador de regreso a la banca -->
                                             <form action="/alineacion/eliminar/<%= item.id %>" method="POST"
                                                 class="d-inline">
                                                 <button type="submit" class="btn btn-sm btn-outline-danger">A
@@ -77,18 +78,18 @@
                                 </div>
                             </div>
 
-                            <!-- Modal para modificar este puesto en cancha -->
+                            <!-- mini pantallita para editar el lugar en cancha -->
                             <div class="modal fade text-dark" id="modalEditar<%= item.id %>" tabindex="-1">
                                 <div class="modal-dialog">
                                     <form action="/alineacion/editar/<%= item.id %>" method="POST"
                                         class="modal-content">
                                         <div class="modal-header">
-                                            <h5 class="modal-title">Modificar Posición en Cancha</h5>
+                                            <h5 class="modal-title">Mover o cambiar en cancha</h5>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                         </div>
                                         <div class="modal-body">
                                             <div class="mb-3">
-                                                <label class="form-label">Puesto táctico</label>
+                                                <label class="form-label">Posición en cancha</label>
                                                 <input type="text" name="slot_cancha" class="form-control"
                                                     value="<%= item.slot_cancha %>" required>
                                             </div>
@@ -118,7 +119,7 @@
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary"
                                                 data-bs-dismiss="modal">Cancelar</button>
-                                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                                            <button type="submit" class="btn btn-primary">Guardar</button>
                                         </div>
                                     </form>
                                 </div>
@@ -129,10 +130,10 @@
         </div>
     </div>
 
-    <!-- Sección del Banquillo / Suplentes -->
+    <!-- los que están en banca o tocados/lesionados -->
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white fw-bold">
-            🪑 Banquillo de Suplentes y Reservas
+            Banca y lesionados
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">
@@ -148,7 +149,7 @@
                     <tbody>
                         <% if (suplentes.length===0) { %>
                             <tr>
-                                <td colspan="4" class="text-center py-3 text-muted">No hay jugadores en la banca ahorita
+                                <td colspan="4" class="text-center py-3 text-muted">No hay nadie en la banca ahorita
                                 </td>
                             </tr>
                             <% } else { %>
@@ -177,22 +178,22 @@
         </div>
     </div>
 
-    <!-- Modal para agregar nuevo jugador a la cancha -->
+    <!-- mini pantallita para meter un jugador nuevo a la cancha -->
     <div class="modal fade" id="modalAgregarCancha" tabindex="-1">
         <div class="modal-dialog">
             <form action="/alineacion/agregar" method="POST" class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Mandar Jugador a la Cancha</h5>
+                    <h5 class="modal-title">Meter jugador a la cancha</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Posición en cancha (ej. Extremo Izquierdo, Portero)</label>
+                        <label class="form-label">Puesto (ej. Extremo Izquierdo, Portero)</label>
                         <input type="text" name="slot_cancha" class="form-control"
                             placeholder="Ej. Extremo Derecho (ED)" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Selecciona Jugador</label>
+                        <label class="form-label">Jugador</label>
                         <select name="jugador_id" class="form-select" required>
                             <% todosJugadores.forEach(j=> { %>
                                 <option value="<%= j.id %>">#<%= j.dorsal %> - <%= j.nombre %> (<%= j.posicion %>)
@@ -213,7 +214,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                    <button type="submit" class="btn btn-success">Meter a Cancha</button>
+                    <button type="submit" class="btn btn-success">A la cancha</button>
                 </div>
             </form>
         </div>

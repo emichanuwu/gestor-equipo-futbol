@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-// Ruta temporal para cuerpo técnico
+// ruta temporal para que no me truene el server pibes y miientras se escribe el codigo aquie le toco
 router.get('/', (req, res) => {
     res.render('cuerpoTecnico');
 });

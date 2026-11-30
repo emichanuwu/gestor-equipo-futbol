@@ -8,5 +8,5 @@ router.post('/agregar', alineacionController.agregarALaCancha);
 router.post('/editar/:id', alineacionController.editarEnCancha);
 router.post('/eliminar/:id', alineacionController.quitarDeCancha);
 
-// Si falta esta línea o está mal escrita, Express truena con ese error
+// express truena si no se pone esto pibe
 module.exports = router;

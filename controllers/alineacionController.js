@@ -75,7 +75,7 @@ const editarEnCancha = async (req, res) => {
 const quitarDeCancha = async (req, res) => {
     const { id } = req.params;
     try {
-        // Primero vemos qué jugador era para regresarlo a Banca
+        // first vemos qué jugador era para regresarlo a Banca
         const [registro] = await db.query('SELECT jugador_id FROM alineacion WHERE id = ?', [id]);
         if (registro.length > 0) {
             await db.query("UPDATE jugadores SET estado = 'Banca' WHERE id = ?", [registro[0].jugador_id]);

@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 
-// Ruta temporal para no tronar el servidor mientras entra la parte de jugadores
+// ruta temporal para que no me truene el server pibes y miientras se escribe el codigo aquie le toco
 router.get('/', (req, res) => {
     res.render('jugadores');
 });
 
-// Esto es clave, sin esto Express marca error
+// esto es clave, sin esto Express marca error
 module.exports = router;
